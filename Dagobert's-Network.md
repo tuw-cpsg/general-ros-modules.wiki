@@ -1,20 +1,19 @@
-# `dagobert`'s Network
 Please do not change the basic networking settings (several students and employees use the rovers). However, you can propose and implement better solutions in consultation with Denise.
 
-## Connect to `dagobert`
+# Connect to `dagobert`
 
 `dagobert` runs Ubuntu with ROS and provides an access point when started. Denise manages the accounts and connection details (SSID, fixed IP, personal username and password) -> contact for account creation.
 
 Connect to `dagobert`'s SSID and ssh to the rover. Use a manual connection and select a static IP for your notebook if you want to run ROS nodes on multiple machines.
 
-## Setup ROS network between your notebook and `dagobert`
+# Setup ROS network between your notebook and `dagobert`
 
 It is more convenient to run your developed nodes on your own notebook and just start the Pioneer driver on the rover (communicate with the rover directly via ROS). This way you don't have to develop on the rover directly, i.e., you don't need an internet connection, you don't have to copy/pull code, the rover remains "clean", etc.
 
 For that to work you need to be able to `ssh dagobert` and `ssh your-notebook` vice versa.
 
 * Add `dagobert` to your `/etc/hosts` file and add `your-notebook` to the `/etc/hosts` of the rover.
-* Add `dagobert` and your username to your ssh config, e.g. (you choose the ssh-key-pair by setting `IdentityFile .ssh/id_rsa`):
+* Add `dagobert` and your username to your ssh config, e.g. (you can choose a specific ssh-key-pair by setting `IdentityFile .ssh/id_rsa`):
 ```
 Host your-notebook
     HostName your-notebook
