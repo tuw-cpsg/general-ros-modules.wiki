@@ -2,4 +2,4 @@
 
 ## Tutorials
 
-[Connect to `dagobert`](dagobert_connect)
+[Setup Connection to `dagobert`](Dagobert's Network)
