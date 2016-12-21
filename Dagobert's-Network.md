@@ -4,7 +4,7 @@ Please do not change the basic networking settings (several students and employe
 
 `dagobert` runs Ubuntu with ROS and provides an access point when started. Denise manages the accounts and connection details (SSID, fixed IP, personal username and password) -> contact for account creation.
 
-Connect to `dagobert`'s SSID and ssh to the rover. Use a manual connection and select a static IP for your notebook if you want to run ROS nodes on multiple machines.
+Connect to `dagobert`'s SSID and ssh to the rover.
 
 # Setup ROS network between your notebook and `dagobert`
 
@@ -12,6 +12,7 @@ It is more convenient to run your developed nodes on your own notebook and just 
 
 For that to work you need to be able to `ssh dagobert` and `ssh your-notebook` vice versa.
 
+* Select a static IP for your notebook.
 * Add `dagobert` to your `/etc/hosts` file and add `your-notebook` to the `/etc/hosts` of the rover.
 * Add `dagobert` and your username to your ssh config, e.g. (you can choose a specific ssh-key-pair by setting `IdentityFile .ssh/id_rsa`):
 ```
@@ -26,3 +27,11 @@ Host your-notebook
   * Perform the same for `dagobert` vice versa, i.e., generate a rsa-key on dagobert (`ssh-keygen -t rsa -b 4096` without password), call `ssh-copy-id` to `your-notebook`.
 
 See also [ROS on multiple machines](http://wiki.ros.org/ROS/Tutorials/MultipleMachines) and [ROS network setup](http://wiki.ros.org/ROS/NetworkSetup).
+
+# Test ROS network between your notebook and `dagobert`
+The `pioneer_teleop` package in this [repository](https://github.com/tuw-cpsg/general-ros-modules) includes a launch file to control the robot via your notebook (keyboard). It starts the [p2os](http://wiki.ros.org/p2os-purdue) driver on the rover which controls the motors given velocity commands (ROS topic `cmd_vel`).
+
+Clone the repository in your catkin workspace (typically, `~/catkin_ws/src/`) and build it. Connect to the rover's WLAN and execute the launch file on your notebook (this will run the ROS master, teleoperation and additional nodes on your notebook and only the driver on the robot):
+```
+$ roslaunch pioneer_teleop drive.launch notebook:=your-notebook robot:=dagobert robot-distro:=hydro robot-port:=/dev/ttyS0
+```
